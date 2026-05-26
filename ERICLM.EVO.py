@@ -19,8 +19,9 @@ class FloatingButton(QWidget):
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
         
-        self.btn = QPushButton("E") # E de ERICLM.EVO
+        self.btn = QPushButton("EVO")
         self.btn.setFixedSize(50, 50)
+        self.btn.setFont(QFont("Segoe UI", 10, QFont.Bold))
         self.btn.setCursor(QCursor(Qt.PointingHandCursor))
         self.btn.setStyleSheet("""
             QPushButton {
@@ -28,7 +29,6 @@ class FloatingButton(QWidget):
                 color: white;
                 border-radius: 25px;
                 font-weight: bold;
-                font-size: 20px;
                 border: 2px solid rgba(255, 255, 255, 0.8);
             }
             QPushButton:hover {
@@ -46,6 +46,17 @@ class FloatingButton(QWidget):
         # ou simplesmente mostre-o onde estava.
 
 
+class ClickableLabel(QLabel):
+    def __init__(self, text, callback=None, parent=None):
+        super().__init__(text, parent)
+        self.callback = callback
+        self.setCursor(QCursor(Qt.PointingHandCursor))
+
+    def mousePressEvent(self, event):
+        if event.button() == Qt.LeftButton and self.callback:
+            self.callback()
+
+
 class MenuItem(QWidget):
     def __init__(self, icon_text, title, url, badge=None):
         super().__init__()
@@ -60,7 +71,7 @@ class MenuItem(QWidget):
         # Icon
         self.icon_lbl = QLabel(icon_text)
         self.icon_lbl.setFont(QFont("Segoe UI Emoji", 12))
-        self.icon_lbl.setStyleSheet("color: #4b5563;")
+        self.icon_lbl.setStyleSheet("color: #2d3748;")
         layout.addWidget(self.icon_lbl)
         
         # Title
@@ -216,16 +227,16 @@ class SideMenu(QWidget):
 
         # SEÇÃO DE ASSISTENTES
         add_section_header("ASSISTENTES")
-        scroll_layout.addWidget(MenuItem("✨", "Code Refine", "https://aistudio.google.com/apps/0103e43f-9e61-4085-af7c-0c2a7737659b?showPreview=true&showAssistant=true&fullscreenApplet=true"))
-        scroll_layout.addWidget(MenuItem("🌐", "Dev Web/Apps", "https://aistudio.google.com/apps/ab73b8f2-3b87-428c-9b20-5d0c327da43f?showPreview=true&showAssistant=true")) #,badge=2
-        scroll_layout.addWidget(MenuItem("💻", "Código Pro", "https://aistudio.google.com/apps/406331d2-8ebd-4e0f-be63-5f8f916389ee?showPreview=true&showAssistant=true"))
-        scroll_layout.addWidget(MenuItem("🏗️", "Senior Architect", "https://aistudio.google.com/apps/89029522-cb60-44da-9585-92106d39f3c9?showPreview=true&showAssistant=true"))
+        scroll_layout.addWidget(MenuItem("🔧", "Code Refine", "https://aistudio.google.com/apps/0103e43f-9e61-4085-af7c-0c2a7737659b?showPreview=true&showAssistant=true&fullscreenApplet=true"))
+        scroll_layout.addWidget(MenuItem("💼", "Dev Web/Apps", "https://aistudio.google.com/apps/ab73b8f2-3b87-428c-9b20-5d0c327da43f?showPreview=true&showAssistant=true")) #,badge=2
+        scroll_layout.addWidget(MenuItem("🎯", "Código Pro", "https://aistudio.google.com/apps/406331d2-8ebd-4e0f-be63-5f8f916389ee?showPreview=true&showAssistant=true"))
+        scroll_layout.addWidget(MenuItem("📐", "Senior Architect", "https://aistudio.google.com/apps/89029522-cb60-44da-9585-92106d39f3c9?showPreview=true&showAssistant=true"))
 
         # SEÇÃO DE RECURSOS
         add_section_header("RECURSOS")
-        scroll_layout.addWidget(MenuItem("🐙", "GitHub", "https://github.com/"))
-        scroll_layout.addWidget(MenuItem("✨", "Font Awesome", "https://fontawesome.com/search"))
-        scroll_layout.addWidget(MenuItem("📱", "Gerador de QR Code", "https://qr.io/?gad_source=1&gad_campaignid=11398459434&gbraid=0AAAAAC6IOXJs2vQuR7ohimFZlrhGtMtoG&gclid=CjwKCAjw5s_QBhAdEiwADD_gBksBji0BSGfYE5PGIknysrUbqtgNPTmouMVTiHK-q6XcISWqVGSn8hoCbjYQAvD_BwE"))
+        scroll_layout.addWidget(MenuItem("🔗", "GitHub", "https://github.com/"))
+        scroll_layout.addWidget(MenuItem("🎨", "Font Awesome", "https://fontawesome.com/search"))
+        scroll_layout.addWidget(MenuItem("📦", "Gerador de QR Code", "https://qr.io/?gad_source=1&gad_campaignid=11398459434&gbraid=0AAAAAC6IOXJs2vQuR7ohimFZlrhGtMtoG&gclid=CjwKCAjw5s_QBhAdEiwADD_gBksBji0BSGfYE5PGIknysrUbqtgNPTmouMVTiHK-q6XcISWqVGSn8hoCbjYQAvD_BwE"))
 
         scroll_layout.addSpacerItem(QSpacerItem(20, 40, QSizePolicy.Minimum, QSizePolicy.Expanding))
         
@@ -237,9 +248,10 @@ class SideMenu(QWidget):
         footer_layout.setContentsMargins(12, 10, 12, 0)
         
         # Avatar fictício (usando um círculo colorido com texto)
-        avatar_lbl = QLabel("MG")
+        avatar_lbl = ClickableLabel("MG", callback=QApplication.instance().quit)
         avatar_lbl.setFixedSize(36, 36)
         avatar_lbl.setAlignment(Qt.AlignCenter)
+        avatar_lbl.setToolTip("Fechar o sistema")
         avatar_lbl.setStyleSheet("""
             background-color: #0223f5;
             color: white;
