@@ -24,7 +24,7 @@ class FloatingButton(QWidget):
         self.btn.setCursor(QCursor(Qt.PointingHandCursor))
         self.btn.setStyleSheet("""
             QPushButton {
-                background-color: #ef4444;
+                background-color: #0223f5;
                 color: white;
                 border-radius: 25px;
                 font-weight: bold;
@@ -32,7 +32,7 @@ class FloatingButton(QWidget):
                 border: 2px solid rgba(255, 255, 255, 0.8);
             }
             QPushButton:hover {
-                background-color: #dc2626;
+                background-color: #0223f5;
             }
         """)
         self.btn.clicked.connect(self.restore_main_window)
@@ -148,7 +148,7 @@ class SideMenu(QWidget):
         logo_lbl.setFixedSize(40, 40)
         logo_lbl.setAlignment(Qt.AlignCenter)
         logo_lbl.setStyleSheet("""
-            background-color: #ef4444;
+            background-color: #0223f5;
             color: white;
             border-radius: 8px;
             font-weight: bold;
@@ -224,6 +224,7 @@ class SideMenu(QWidget):
         # SEÇÃO DE RECURSOS
         add_section_header("RECURSOS")
         scroll_layout.addWidget(MenuItem("🐙", "GitHub", "https://github.com/"))
+        scroll_layout.addWidget(MenuItem("✨", "Font Awesome", "https://fontawesome.com/search"))
         scroll_layout.addWidget(MenuItem("📱", "Gerador de QR Code", "https://qr.io/?gad_source=1&gad_campaignid=11398459434&gbraid=0AAAAAC6IOXJs2vQuR7ohimFZlrhGtMtoG&gclid=CjwKCAjw5s_QBhAdEiwADD_gBksBji0BSGfYE5PGIknysrUbqtgNPTmouMVTiHK-q6XcISWqVGSn8hoCbjYQAvD_BwE"))
 
         scroll_layout.addSpacerItem(QSpacerItem(20, 40, QSizePolicy.Minimum, QSizePolicy.Expanding))
@@ -240,7 +241,7 @@ class SideMenu(QWidget):
         avatar_lbl.setFixedSize(36, 36)
         avatar_lbl.setAlignment(Qt.AlignCenter)
         avatar_lbl.setStyleSheet("""
-            background-color: #6366f1;
+            background-color: #0223f5;
             color: white;
             border-radius: 18px;
             font-weight: bold;
