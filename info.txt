@@ -1,0 +1,3 @@
+pip install pyinstaller
+pyinstaller --onefile ERICLM.EVO.py
+pyinstaller --onefile --noconsole ERICLM.EVO.py
